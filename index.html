@@ -585,7 +585,7 @@ const SP = [
 ].sort((a, b) => a.size - b.size);
 const LIVES = 5; // 总命数
 const GOLD_CHANCE = .2, GOLD_TIME = 10; // 金牙齿:每次出现道具时的概率 / 持续秒数
-const XMAS_CHANCE = .15, XMAS_TIME = 30; // 圣诞套装:每次出现道具时的概率 / 持续秒数
+const XMAS_CHANCE = .15, XMAS_TIME = 15; // 圣诞套装:每次出现道具时的概率 / 持续秒数
 const magnetR = () => cam.vh * .5 + P.size * .5; // 圣诞套装吸引小鱼的范围
 let lang = 'en', T = LANG.en; // 当前语言
 { let q = ''; try { q = localStorage.sf_lang || ''; } catch (e) { } if (!LANG[q]) q = (navigator.language || 'en').slice(0, 2).toLowerCase(); lang = LANG[q] ? q : 'en'; T = LANG[lang]; }
@@ -861,7 +861,7 @@ function update(dt) {
   cam.x = clamp(cam.x, vw / 2, W - vw / 2); cam.y = clamp(cam.y, vh / 2 - vh * .12, Math.max(vh * .4, Math.min(H - vh / 2, ground(cam.x) - vh * .27))); cam.shake = Math.max(0, cam.shake - dt * 2.5);
 }
 let gift = null, giftT = 14;
-function dressUp() { // 圣诞套装:直接长大一级,30 秒内自动吸引周围能吃的小鱼
+function dressUp() { // 圣诞套装:直接长大一级,15 秒内自动吸引周围能吃的小鱼
   const n = nextOf(P.size); P.xmas = XMAS_TIME;
   if (n < SP.length) { P.size = SP[n].size * BITE * 1.005; toast(tr('xmasGet', nm(SP[n])), 3200); }
   else { score += 2000; toast(T.xmasMax, 3200); }
